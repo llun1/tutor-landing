@@ -1,5 +1,7 @@
 # Сайт-резюме репетитора
 
+[![Deploy static site](https://github.com/llun1/tutor-landing/actions/workflows/deploy.yml/badge.svg)](https://github.com/llun1/tutor-landing/actions/workflows/deploy.yml)
+
 Одностраничный сайт-лендинг репетитора по информатике и математике. Проект выполнен в лабораторных работах №4 и №5 по дисциплине «Информатика».
 
 Сайт на GitHub Pages: https://llun1.github.io/tutor-landing/
@@ -7,7 +9,9 @@
 ## Структура проекта
 
 - `index.html` — разметка страницы и стили;
-- `images/` — изображения для блоков сайта.
+- `images/` — изображения для блоков сайта;
+- `.github/workflows/deploy.yml` — workflow автодеплоя на GitHub Pages;
+- `scripts/validate.py` — проверка HTML и CSS перед публикацией.
 
 ## Изображения
 
