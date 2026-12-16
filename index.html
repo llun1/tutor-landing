@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ян Иванов — репетитор по информатике и математике | Санкт-Петербург</title>
+<meta name="description" content="Репетитор по информатике и математике для 8–11 классов. Подготовка к ЕГЭ и олимпиадам, опыт преподавания 4 года, занятия онлайн. Санкт-Петербург.">
+<style>
+:root{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --ink:#16202f;
+  --muted:#5b6678;
+  --border:#e3e7f0;
+  --accent:#3b5bdb;
+  --accent-dark:#2f49b0;
+  --accent-soft:#e9edfc;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(22,32,47,.06);
+  --shadow-hover:0 14px 32px rgba(22,32,47,.10);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:92px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,p,ul,ol{
+  margin:0;
+}
+
+a{
+  color:var(--accent);
+}
+
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 26px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:#ffffff;
+  box-shadow:0 8px 20px rgba(59,91,219,.25);
+}
+
+.btn-primary:hover{
+  background:var(--accent-dark);
+  transform:translateY(-1px);
+}
+
+.btn-ghost{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--border);
+}
+
+.btn-ghost:hover{
+  background:#fbfcff;
+  border-color:#c7d0e6;
+  transform:translateY(-1px);
+}
+
+.btn-sm{
+  padding:10px 18px;
+  font-size:14px;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(246,247,251,.88);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:12px 24px;
+}
+
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--ink);
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:-.01em;
+}
+
+.logo-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4a68e0,#2f49b0);
+  color:#ffffff;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.02em;
+  box-shadow:0 6px 14px rgba(59,91,219,.28);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:1 1 auto;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+.nav::-webkit-scrollbar{
+  display:none;
+}
+
+.nav a{
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:15px;
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .2s ease, color .2s ease;
+}
+
+.nav a:hover{
+  background:var(--accent-soft);
+  color:var(--ink);
+}
+
+.header-cta{
+  margin-left:auto;
+}
+
+.menu-toggle{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+
+.menu-button{
+  display:none;
+  flex:0 0 auto;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  width:42px;
+  height:42px;
+  margin-left:auto;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+  cursor:pointer;
+}
+
+.menu-button span{
+  display:block;
+  width:100%;
+  height:2px;
+  border-radius:2px;
+  background:var(--ink);
+  transition:transform .2s ease, opacity .2s ease;
+}
+
+.menu-toggle:focus-visible ~ .menu-button{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+
+.nav a.is-active{
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+}
+
+.nav .nav-cta{
+  display:none;
+  justify-content:center;
+  margin-top:12px;
+  padding:12px 18px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:15px;
+  font-weight:600;
+  text-align:center;
+}
+
+.nav .nav-cta:hover{
+  background:var(--accent-dark);
+  color:#ffffff;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:76px 0 68px;
+  background:
+    radial-gradient(820px 380px at 84% -14%, #e2e8fd 0%, rgba(246,247,251,0) 72%),
+    radial-gradient(560px 320px at 4% 110%, #e7ecfa 0%, rgba(246,247,251,0) 70%);
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:52px;
+  align-items:center;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 15px;
+  margin-bottom:20px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+
+.hero-badge::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.hero h1{
+  font-size:clamp(2rem, 4.6vw, 3.35rem);
+  line-height:1.12;
+  letter-spacing:-.025em;
+  font-weight:750;
+}
+
+.hero h1 span{
+  display:block;
+  color:var(--accent);
+}
+
+.hero-lead{
+  margin-top:20px;
+  max-width:560px;
+  font-size:17.5px;
+  color:var(--muted);
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:32px;
+}
+
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.hero-avatar{
+  width:74px;
+  height:74px;
+  margin:0 auto 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:24px;
+  background:linear-gradient(135deg,#4a68e0,#2f49b0);
+  color:#ffffff;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:.02em;
+  box-shadow:0 12px 24px rgba(59,91,219,.28);
+}
+
+.hero-card-name{
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+
+.hero-card-role{
+  margin-top:4px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.hero-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:22px;
+  padding:0;
+  list-style:none;
+}
+
+.hero-stats li{
+  padding:13px 12px;
+  border-radius:14px;
+  background:#f6f8fd;
+  border:1px solid #edf0f8;
+}
+
+.hero-stats b{
+  display:block;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+
+.hero-stats small{
+  display:block;
+  margin-top:2px;
+  font-size:12.5px;
+  line-height:1.35;
+  color:var(--muted);
+}
+
+/* ---------- Sections ---------- */
+.section{
+  padding:72px 0;
+}
+
+.section-tint{
+  background:#eef1f9;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.section-head{
+  max-width:660px;
+  margin-bottom:36px;
+}
+
+.section-head h2{
+  font-size:clamp(1.55rem, 2.6vw, 2.15rem);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  font-weight:720;
+}
+
+.section-head p{
+  margin-top:12px;
+  font-size:16.5px;
+  color:var(--muted);
+}
+
+/* ---------- Grids ---------- */
+.grid{
+  display:grid;
+  gap:18px;
+}
+
+.grid-2{
+  grid-template-columns:repeat(2,1fr);
+}
+
+.grid-3{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.grid-4{
+  grid-template-columns:repeat(4,1fr);
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+}
+
+.card h3{
+  font-size:17.5px;
+  font-weight:680;
+  letter-spacing:-.01em;
+}
+
+.card p{
+  margin-top:10px;
+  font-size:15px;
+  color:var(--muted);
+}
+
+.card-index{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  margin-bottom:16px;
+  border-radius:11px;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-size:14px;
+  font-weight:700;
+}
+
+/* ---------- About ---------- */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:36px;
+  align-items:start;
+}
+
+.about-text p + p{
+  margin-top:16px;
+}
+
+.about-text{
+  font-size:16.5px;
+  color:#3b465a;
+}
+
+.facts{
+  display:grid;
+  gap:14px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+.fact{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+
+.fact dt{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent-dark);
+}
+
+.fact dd{
+  margin:6px 0 0;
+  font-size:15px;
+  color:#3b465a;
+}
+
+/* ---------- Prices ---------- */
+.prices{
+  max-width:860px;
+}
+
+.price-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:var(--shadow);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+
+.price-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+}
+
+.price-card.featured{
+  border-color:#c9d4f7;
+  background:linear-gradient(180deg,#f7f9ff 0%,#ffffff 60%);
+  box-shadow:0 14px 34px rgba(59,91,219,.14);
+}
+
+.price-tag{
+  position:absolute;
+  top:20px;
+  right:20px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+
+.price-duration{
+  font-size:14px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+
+.price-value{
+  margin-top:12px;
+  font-size:2.4rem;
+  line-height:1.1;
+  font-weight:750;
+  letter-spacing:-.03em;
+}
+
+.price-value small{
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.price-desc{
+  margin-top:12px;
+  font-size:15px;
+  color:var(--muted);
+}
+
+.price-card .btn{
+  margin-top:24px;
+  width:100%;
+}
+
+.note{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-top:24px;
+  padding:16px 20px;
+  border-radius:16px;
+  background:var(--accent-soft);
+  color:#2c3a63;
+  font-size:15px;
+}
+
+.note::before{
+  content:"i";
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  margin-top:1px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:13px;
+  font-weight:700;
+  font-style:normal;
+}
+
+/* ---------- Results ---------- */
+.result-card{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+.result-value{
+  flex:0 0 auto;
+  min-width:104px;
+  padding:14px 12px;
+  border-radius:16px;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  text-align:center;
+  font-size:1.65rem;
+  font-weight:750;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+
+.result-card h3{
+  font-size:17px;
+}
+
+.result-card p{
+  margin-top:8px;
+  font-size:15px;
+  color:var(--muted);
+}
+
+/* ---------- Steps ---------- */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin:0;
+  padding:0;
+  list-style:none;
+  counter-reset:step;
+}
+
+.step{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+}
+
+.step-number{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  margin-bottom:16px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 8px 18px rgba(59,91,219,.26);
+}
+
+.step h3{
+  font-size:17px;
+  font-weight:680;
+}
+
+.step p{
+  margin-top:8px;
+  font-size:15px;
+  color:var(--muted);
+}
+
+.platforms{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:26px;
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 16px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  font-size:14px;
+  font-weight:600;
+  color:#3b465a;
+  box-shadow:var(--shadow);
+}
+
+.chip::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+/* ---------- Contacts ---------- */
+.contact-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.contact-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+  border-color:#c9d4f7;
+}
+
+.contact-label{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.contact-value{
+  display:block;
+  margin-top:8px;
+  font-size:18px;
+  font-weight:680;
+  letter-spacing:-.01em;
+  color:var(--accent-dark);
+  word-break:break-word;
+}
+
+.contact-hint{
+  display:block;
+  margin-top:6px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  margin-top:8px;
+  padding:48px 0 28px;
+  background:#16202f;
+  color:#c8d1e2;
+}
+
+.footer-inner{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.footer-name{
+  font-size:18px;
+  font-weight:700;
+  color:#ffffff;
+  letter-spacing:-.01em;
+}
+
+.footer-note{
+  margin-top:6px;
+  font-size:14.5px;
+  color:#93a0b8;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 22px;
+}
+
+.footer-links a{
+  color:#d5ddec;
+  font-size:14.5px;
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease, color .2s ease;
+}
+
+.footer-links a:hover{
+  color:#ffffff;
+  border-color:#5c73c9;
+}
+
+.footer-bottom{
+  margin-top:32px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.10);
+  font-size:13.5px;
+  color:#8b98b0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero-grid,
+  .about-grid{
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+
+  .hero{
+    padding:56px 0 52px;
+  }
+
+  .hero-card{
+    max-width:460px;
+  }
+
+  .grid-4,
+  .grid-3,
+  .steps{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .section{
+    padding:60px 0;
+  }
+}
+
+@media (max-width:760px){
+  .header-inner{
+    gap:10px;
+    padding:10px 24px;
+  }
+
+  .menu-button{
+    display:flex;
+  }
+
+  .header-cta{
+    display:none;
+  }
+
+  .nav{
+    display:none;
+    order:3;
+    flex:1 1 100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:6px 0 4px;
+    overflow:visible;
+  }
+
+  .menu-toggle:checked ~ .nav{
+    display:flex;
+  }
+
+  .nav > a:not(.nav-cta){
+    padding:12px 4px;
+    border-bottom:1px solid var(--border);
+    border-radius:0;
+    font-size:16px;
+  }
+
+  .nav > a:not(.nav-cta):hover{
+    background:transparent;
+  }
+
+  .nav .nav-cta{
+    display:flex;
+  }
+
+  .menu-toggle:checked ~ .menu-button span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle:checked ~ .menu-button span:nth-child(2){
+    opacity:0;
+  }
+
+  .menu-toggle:checked ~ .menu-button span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width:600px){
+  .container{
+    padding:0 18px;
+  }
+
+  .header-inner{
+    padding:10px 18px;
+  }
+
+  html{
+    scroll-padding-top:120px;
+  }
+
+  .hero{
+    padding:44px 0 44px;
+  }
+
+  .hero-lead{
+    font-size:16.5px;
+  }
+
+  .hero-actions .btn{
+    flex:1 1 100%;
+  }
+
+  .section{
+    padding:52px 0;
+  }
+
+  .section-head{
+    margin-bottom:28px;
+  }
+
+  .grid-2,
+  .grid-4,
+  .grid-3,
+  .steps{
+    grid-template-columns:1fr;
+  }
+
+  .card,
+  .step,
+  .contact-card,
+  .price-card{
+    padding:22px;
+  }
+
+  .result-card{
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .result-value{
+    min-width:0;
+    width:fit-content;
+    padding:12px 18px;
+    font-size:1.5rem;
+  }
+
+  .hero-stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:20px;
+  }
+}
+
+.nav a:focus-visible,
+.btn:focus-visible,
+.logo:focus-visible,
+.contact-card:focus-visible,
+.footer-links a:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть меню" aria-controls="site-nav">
+
+    <a class="logo" href="#hero">
+      <span class="logo-mark">ЯИ</span>
+      <span>Ян Иванов</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#subjects">Предметы</a>
+      <a href="#prices">Цены</a>
+      <a href="#results">Результаты</a>
+      <a href="#lessons">Как проходят занятия</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav-cta" href="https://t.me/llun1" target="_blank" rel="noopener">Написать в Telegram</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="https://t.me/llun1" target="_blank" rel="noopener">Написать в Telegram</a>
+
+    <label class="menu-button" for="menu-toggle" aria-label="Открыть меню">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </label>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-badge">Санкт-Петербург · занятия онлайн</p>
+        <h1>Ян Иванов<span>репетитор по информатике и математике</span></h1>
+        <p class="hero-lead">4 года преподавания. Готовлю к ЕГЭ и олимпиадам, помогаю разобраться в школьной программе 8–11 классов. Занятия проходят онлайн — в Яндекс Телемост или Zoom.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/llun1" target="_blank" rel="noopener">Записаться</a>
+          <a class="btn btn-ghost" href="#prices">Посмотреть цены</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-avatar">ЯИ</div>
+        <p class="hero-card-name">Ян Иванов</p>
+        <p class="hero-card-role">Информатика · Математика</p>
+        <ul class="hero-stats">
+          <li><b>4 года</b><small>опыт преподавания</small></li>
+          <li><b>8–11</b><small>классы обучения</small></li>
+          <li><b>83</b><small>балла ЕГЭ у ученика</small></li>
+          <li><b>Онлайн</b><small>Телемост и Zoom</small></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>Обо мне</h2>
+        <p>Меня зовут Ян, я учу школьников информатике и математике — от школьной программы до олимпиадных задач.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Я учусь в ГУАП, институт № 4, направление «Прикладная информатика», профиль «Наука о данных и искусственный интеллект», 1 курс. До этого сам прошёл через подготовку к экзаменам и олимпиадам, поэтому хорошо понимаю, где именно возникают сложности и как их обходить.</p>
+          <p>Преподаю 4 года. За это время убедился: главное — не «пройти программу», а добиться, чтобы ученик мог самостоятельно решить задачу и объяснить ход мысли. Поэтому на занятиях мы разбираем не только правильные решения, но и типичные ошибки, а к каждой теме возвращаемся, пока она не станет понятной.</p>
+          <p>Работаю с учениками 8–11 классов: готовлю к ЕГЭ по информатике и математике, к олимпиадам и к школьным контрольным, помогаю закрыть пробелы. Занятия проходят онлайн, в спокойном темпе и без спешки.</p>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Образование</dt>
+            <dd>ГУАП, институт № 4, направление «Прикладная информатика», профиль «Наука о данных и искусственный интеллект», 1 курс</dd>
+          </div>
+          <div class="fact">
+            <dt>Опыт преподавания</dt>
+            <dd>4 года индивидуальных занятий с учениками 8–11 классов</dd>
+          </div>
+          <div class="fact">
+            <dt>Формат</dt>
+            <dd>Онлайн-занятия через Яндекс Телемост или Zoom</dd>
+          </div>
+          <div class="fact">
+            <dt>Подход</dt>
+            <dd>Диагностика уровня, понятная программа, разбор ошибок и регулярная обратная связь</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subjects">
+    <div class="container">
+      <div class="section-head">
+        <h2>Предметы</h2>
+        <p>Четыре направления — от школьной программы до олимпиадной подготовки.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card">
+          <span class="card-index">01</span>
+          <h3>Информатика, 8–11 класс</h3>
+          <p>Программирование, алгоритмы и структуры данных, подготовка к ЕГЭ и школьным контрольным работам.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">02</span>
+          <h3>Олимпиадное программирование</h3>
+          <p>Разбор алгоритмов и структур данных, задачи с олимпиад и тренировочных платформ, разбор сложных случаев.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">03</span>
+          <h3>Математика, 8–11 класс</h3>
+          <p>Алгебра и геометрия, подготовка к ЕГЭ, устранение пробелов и систематизация знаний.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">04</span>
+          <h3>Олимпиадная математика</h3>
+          <p>Нестандартные задачи, логика, комбинаторика и геометрия — для тех, кто хочет большего, чем школьная программа.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prices">
+    <div class="container">
+      <div class="section-head">
+        <h2>Цены</h2>
+        <p>Стоимость указана за одно занятие. Все занятия проходят онлайн.</p>
+      </div>
+
+      <div class="grid grid-2 prices">
+        <article class="price-card">
+          <p class="price-duration">60 минут</p>
+          <p class="price-value">2000 <small>₽</small></p>
+          <p class="price-desc">Стандартное занятие: теория, разбор задач и ответы на вопросы. Подходит для школьной программы и регулярной подготовки.</p>
+          <a class="btn btn-ghost" href="https://t.me/llun1" target="_blank" rel="noopener">Записаться</a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="price-tag">Оптимально</span>
+          <p class="price-duration">80 минут</p>
+          <p class="price-value">2500 <small>₽</small></p>
+          <p class="price-desc">Расширенное занятие для подготовки к ЕГЭ и олимпиадам: успеваем разобрать больше задач и подробнее остановиться на сложных темах.</p>
+          <a class="btn btn-primary" href="https://t.me/llun1" target="_blank" rel="noopener">Записаться</a>
+        </article>
+      </div>
+
+      <p class="note">Занятия проходят онлайн — в Яндекс Телемост или Zoom. Первое занятие начинается с диагностики уровня и обсуждения цели.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="results">
+    <div class="container">
+      <div class="section-head">
+        <h2>Результаты учеников</h2>
+        <p>Несколько реальных результатов за время преподавания.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card result-card">
+          <div class="result-value">83</div>
+          <div>
+            <h3>ЕГЭ по информатике</h3>
+            <p>Ученик сдал ЕГЭ по информатике на 83 балла — результат системной подготовки в течение года.</p>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <div class="result-value">ФТШ</div>
+          <div>
+            <h3>Поступление</h3>
+            <p>Ученик успешно поступил в ФТШ — Физико-техническую школу при ФТИ им. А. Ф. Иоффе.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lessons">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как проходят занятия</h2>
+        <p>Всё онлайн: нужен только компьютер, стабильный интернет и доступ к Яндекс Телемост или Zoom.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-number">1</span>
+          <h3>Диагностика</h3>
+          <p>Знакомимся, обсуждаем цель и определяем текущий уровень — что уже получается, а над чем нужно работать.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">2</span>
+          <h3>План</h3>
+          <p>Составляю индивидуальную программу и график занятий под конкретную цель: ЕГЭ, олимпиада или школьная программа.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">3</span>
+          <h3>Занятия</h3>
+          <p>Онлайн-встречи в Яндекс Телемост или Zoom: разбираем теорию, решаем задачи, сразу проверяем понимание.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">4</span>
+          <h3>Обратная связь</h3>
+          <p>Домашние задания с проверкой, разбор ошибок и регулярная обратная связь ученику и родителям.</p>
+        </li>
+      </ol>
+
+      <div class="platforms">
+        <span class="chip">Яндекс Телемост</span>
+        <span class="chip">Zoom</span>
+        <span class="chip">Записи и материалы занятий</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <h2>Контакты</h2>
+        <p>Напишите в Telegram — отвечу и подскажу свободное время для занятия.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <a class="contact-card" href="https://t.me/llun1" target="_blank" rel="noopener">
+          <span class="contact-label">Telegram</span>
+          <span class="contact-value">@llun1</span>
+          <span class="contact-hint">Самый быстрый способ связи</span>
+        </a>
+
+        <a class="contact-card" href="tel:+79818134156">
+          <span class="contact-label">Телефон</span>
+          <span class="contact-value">+7 981 813-41-56</span>
+          <span class="contact-hint">Звонки и сообщения</span>
+        </a>
+
+        <a class="contact-card" href="mailto:llunwork@yandex.ru">
+          <span class="contact-label">Почта</span>
+          <span class="contact-value">llunwork@yandex.ru</span>
+          <span class="contact-hint">Для подробных вопросов</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">Ян Иванов</p>
+      <p class="footer-note">Репетитор по информатике и математике · Санкт-Петербург</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://t.me/llun1" target="_blank" rel="noopener">Telegram @llun1</a>
+      <a href="tel:+79818134156">+7 981 813-41-56</a>
+      <a href="mailto:llunwork@yandex.ru">llunwork@yandex.ru</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    © 2026 Ян Иванов. Все права защищены.
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var links = document.querySelectorAll('.nav a[href^="#"]');
+    var sections = Array.prototype.map.call(links, function (link) {
+      return document.querySelector(link.getAttribute('href'));
+    }).filter(Boolean);
+
+    if (!('IntersectionObserver' in window) || !sections.length) {
+      return;
+    }
+
+    function setActive(id) {
+      Array.prototype.forEach.call(links, function (link) {
+        var active = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  })();
+</script>
+
+</body>
+</html>
