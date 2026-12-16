@@ -1274,6 +1274,17 @@ a{
 
 <script>
   (function () {
+    var menuToggle = document.getElementById('menu-toggle');
+    var navLinks = document.querySelectorAll('#site-nav a');
+
+    if (menuToggle) {
+      Array.prototype.forEach.call(navLinks, function (link) {
+        link.addEventListener('click', function () {
+          menuToggle.checked = false;
+        });
+      });
+    }
+
     var links = document.querySelectorAll('.nav a[href^="#"]');
     var sections = Array.prototype.map.call(links, function (link) {
       return document.querySelector(link.getAttribute('href'));
